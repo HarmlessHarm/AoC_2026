@@ -1,4 +1,4 @@
-from aoc.utils import (
+from utils import (
     DIRS4,
     add,
     digit_array,
