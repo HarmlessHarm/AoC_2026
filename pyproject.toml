@@ -10,7 +10,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "ruff>=0.17.6"]
 
 [tool.aoc]
 year = 2026
@@ -20,3 +20,9 @@ user_agent = "github.com/HarmlessHarm/AoC_2026 via harmless-aoc"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["I"]
