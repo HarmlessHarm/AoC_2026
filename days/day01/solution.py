@@ -1,6 +1,6 @@
 """Advent of Code 2026, day 1: https://adventofcode.com/2026/day/1"""
 
-from aoc.utils import grid, ints, lines, paragraphs  # noqa: F401
+from utils import lines
 from collections import defaultdict
 from functools import reduce
 import operator
