@@ -1,0 +1,12 @@
+# Expected answers. Example inputs go in examples/<name>.txt.
+# Leave a part out (or empty) until you know it.
+
+[example.1]
+part1 = "186276"
+part2 = "193050"
+# params = { steps = 6 }   # keyword args for part1/part2 when the example uses other sizes
+
+[input]
+# Fill these in once you have the star; they become regression checks.
+part1 = ""
+part2 = ""
