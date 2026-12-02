@@ -4,7 +4,6 @@ from __future__ import annotations
 
 # --- text ---------------------------------------------------------------
 
-
 def lines(raw: str) -> list[str]:
     """Non-trailing lines, without newline characters."""
     return raw.rstrip("\n").splitlines()
@@ -13,3 +12,8 @@ def lines(raw: str) -> list[str]:
 def ints(text: str) -> list[int]:
     """Every integer in the text, negatives included: 'x=-3, y=12' -> [-3, 12]."""
     return [int(m) for m in lines(text)]
+
+
+def charList(line: str) -> list[str]:
+    """Read one line of characters as one list"""
+    return list(line.strip())

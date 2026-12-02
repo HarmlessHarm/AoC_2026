@@ -1,0 +1,28 @@
+# Expected answers for day 2. Example inputs go in examples/<name>.txt.
+# Leave a part empty until you know it.
+
+[example.1_1]
+part1 = "16"
+
+[example.1_2]
+part1 = "11"
+
+[example.1_3]
+part1 = "35"
+
+[example.2_1]
+part2 = "32"
+
+[example.2_2]
+part2 = "33"
+
+[example.2_3]
+part2 = "55"
+
+[example.2_4]
+part2 = "103"
+
+[input]
+# Fill these in once you have the star; they become regression checks.
+part1 = "3397"
+part2 = "5515"
