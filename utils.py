@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import numpy as np
+
 # --- text ---------------------------------------------------------------
+
 
 def lines(raw: str) -> list[str]:
     """Non-trailing lines, without newline characters."""
@@ -17,3 +20,17 @@ def ints(text: str) -> list[int]:
 def charList(line: str) -> list[str]:
     """Read one line of characters as one list"""
     return list(line.strip())
+
+
+# --- grid ---------------------------------------------------------------
+
+
+def grid(raw: str) -> list[list[str]]:
+    char_grid: list[list[str]] = []
+    for line in lines(raw):
+        char_grid.append(list(line.strip()))
+    return char_grid
+
+
+def matrix(raw: str) -> np.ndarray:
+    return np.array(grid(raw))
