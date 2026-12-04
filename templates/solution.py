@@ -1,6 +1,6 @@
 """Advent of Code $year, day $day: https://adventofcode.com/$year/day/$day"""
 
-from utils import lines  # noqa: F401
+from utils import lines
 
 
 def parse(raw: str):

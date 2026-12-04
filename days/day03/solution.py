@@ -1,12 +1,15 @@
 """Advent of Code 2026, day 3: https://adventofcode.com/2026/day/3"""
 
 import numpy as np
-from numpy.core.numeric import number
+from numpy.core.numeric import square
+from numpy.lib.stride_tricks import sliding_window_view
 
-from utils import matrix  # noqa: F401
+from utils import matrix
 
 
 def parse(raw: str) -> np.ndarray:
+    char_map = matrix(raw)
+    bin_map = np.uint8(char_map == "#")
     return matrix(raw)
 
 
@@ -14,21 +17,24 @@ def isTree(val):
     return val == "#"
 
 
-def squareTrees(grid):
+def squareTrees(sub_grid):
     return (
-        isTree(grid[0, 0]) and isTree(grid[0, -1]) and isTree(grid[-1, 0]) and isTree(grid[-1, -1])
+        isTree(sub_grid[0, 0])
+        and isTree(sub_grid[0, -1])
+        and isTree(sub_grid[-1, 0])
+        and isTree(sub_grid[-1, -1])
     )
 
 
-def countRotatedSquareTreesInGrid(grid: np.ndarray):
-    size: int = grid.shape[0]
+def countRotatedSquareTreesInGrid(sub_grid: np.ndarray):
+    size: int = sub_grid.shape[0]
     square_count = 0
     for s in range(1, size):
         if (
-            isTree(grid[0, s])
-            and isTree(grid[s, -1])
-            and isTree(grid[-(s + 1), 0])
-            and isTree(grid[-1, -(s + 1)])
+            isTree(sub_grid[0, s])
+            and isTree(sub_grid[s, -1])
+            and isTree(sub_grid[-(s + 1), 0])
+            and isTree(sub_grid[-1, -(s + 1)])
         ):
             square_count += 1
     return square_count
